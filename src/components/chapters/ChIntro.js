@@ -71,7 +71,7 @@ export default function ChIntro({ onStart, onSkip }) {
           <div className="hero-visual text-center">
             <TransparentVideo
               className="hero-animation"
-              src="/media/hero-future.mp4"
+              src={`${process.env.PUBLIC_URL || ""}/media/hero-future.mp4`}
               ariaLabel="Abstract futuristic animation"
             />
             <p className="font-mono text-[10px] tracking-[0.3em] uppercase text-fog mt-5">A future in motion</p>

@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import IntroVideos from "@/components/IntroVideos";
 import Background3D from "@/components/Background3D";
 import Nav from "@/components/Nav";
 import OpeningScreen from "@/components/OpeningScreen";
@@ -9,22 +10,31 @@ import ChGrowth from "@/components/chapters/ChGrowth";
 import ChExperience from "@/components/chapters/ChExperience";
 import ChCommunity from "@/components/chapters/ChCommunity";
 import ChSkills from "@/components/chapters/ChSkills";
-import ChNext from "@/components/chapters/ChNext";
+import ChProducts from "@/components/chapters/ChProducts";
 import ChContact from "@/components/chapters/ChContact";
+import "@/chrome.css";
 
-const ids = ["intro", "beginning", "growth", "experience", "community", "skills", "next", "contact"];
+const ids = ["intro", "beginning", "growth", "experience", "community", "skills", "products", "contact"];
 
 export default function App() {
   const [active, setActive] = useState("intro");
   const [hasStarted, setHasStarted] = useState(false);
   const [showOpening, setShowOpening] = useState(true);
+  const [isExiting, setIsExiting] = useState(false);
+  const [showIntro, setShowIntro] = useState(true);
+  const introRef = useRef(null);
+
+  const startIntro = () => {
+    setShowOpening(false);
+    introRef.current?.start();
+  };
 
   useEffect(() => {
-    document.body.style.overflow = showOpening ? "hidden" : "";
+    document.body.style.overflow = hasStarted ? "" : "hidden";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [showOpening]);
+  }, [hasStarted]);
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -44,6 +54,23 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
   };
 
+  const lastLand = useRef({ id: "intro", at: 0 });
+  useEffect(() => {
+    if (!hasStarted || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const prev = lastLand.current;
+    if (prev.id === active) return;
+    const now = performance.now();
+    lastLand.current = { id: active, at: now };
+    if (now - prev.at < 900) return;
+    const el = document.getElementById(active);
+    if (!el) return;
+    el.classList.remove("is-landing");
+    void el.offsetWidth;
+    el.classList.add("is-landing");
+    const t = setTimeout(() => el.classList.remove("is-landing"), 1000);
+    return () => clearTimeout(t);
+  }, [active, hasStarted]);
+
   useEffect(() => {
     const onKey = (e) => {
       if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
@@ -58,7 +85,7 @@ export default function App() {
   return (
     <div className="bg-void font-sans">
       <Background3D />
-      <Nav isIntro={!hasStarted || showOpening} />
+      <Nav isIntro={!hasStarted || showOpening} active={hasStarted ? active : undefined} />
       <main className={`portfolio-content relative z-10 ${hasStarted ? "portfolio-content--visible" : ""}`}>
         <ChIntro
           onStart={() => {
@@ -72,19 +99,29 @@ export default function App() {
         <ChExperience />
         <ChCommunity />
         <ChSkills />
-        <ChNext />
+        <ChProducts />
         <ChContact />
       </main>
+      {showIntro && (
+        <IntroVideos
+          ref={introRef}
+          isLeaving={hasStarted}
+          onFinish={() => {
+            setHasStarted(true);
+            setTimeout(() => setShowIntro(false), 900);
+          }}
+        />
+      )}
       {showOpening && (
         <OpeningScreen
-          isExiting={hasStarted}
+          isExiting={isExiting}
           onStart={() => {
-            setHasStarted(true);
-            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-              setShowOpening(false);
-            }
+            if (isExiting) return;
+            introRef.current?.unlock();
+            setIsExiting(true);
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) startIntro();
           }}
-          onExitComplete={() => setShowOpening(false)}
+          onExitComplete={startIntro}
         />
       )}
       <JourneyNav active={active} onGo={goTo} introActive={active === "intro"} />

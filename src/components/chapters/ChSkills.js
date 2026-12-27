@@ -1,7 +1,44 @@
 import { useState } from "react";
 import Reveal from "@/components/Reveal";
-import { skills } from "@/data/journey";
+import { capabilities, stackGroups, stackSummary } from "@/data/journey";
 import FrozenKeyboard, { SKILL_ICONS } from "@/components/FrozenKeyboard";
+
+const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+function StackGroups() {
+  return (
+    <div className="stack-groups" data-testid="stack-groups">
+      {stackGroups.map((group) => (
+        <div key={group.label} className={`stack-group stack-group--${slug(group.label)}`} data-testid={`stack-group-${slug(group.label)}`}>
+          <p className="stack-group__label">{group.label}</p>
+          <p className="stack-group__items">{group.items.join(" · ")}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function StackSummary({ selected, onSelect }) {
+  return (
+    <div className="stack-summary" data-testid="tech-stack-summary">
+      {stackSummary.map((row) => (
+        <div key={row.join()} className="stack-summary__row">
+          {row.map((name) => (
+            <button
+              type="button"
+              key={name}
+              className={`skills-list__item ${selected.title === name ? "is-selected" : ""}`}
+              onClick={() => onSelect(SKILL_ICONS.find((item) => item.title === name))}
+              data-testid={`tech-stack-item-${slug(name)}`}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export default function ChSkills() {
   const [selected, setSelected] = useState(SKILL_ICONS[0]);
@@ -24,27 +61,32 @@ export default function ChSkills() {
 
         <div className="skills-stage skills-stage--reference mt-8">
           <Reveal delay={140} className="skills-keyboard-wrap skills-keyboard-wrap--3d">
-            <div className="skills-keyboard-3d" aria-label="Interactive skills keyboard">
+            <div className="skills-keyboard-3d" aria-label="Interactive skills keyboard" data-testid="skills-keyboard">
               <FrozenKeyboard selected={selected} onSelect={setSelected} />
             </div>
-            <p className="skills-keyboard__hint font-mono">Hover or click a symbol to inspect the system</p>
+            <StackGroups />
+            <div className="skills-caption" aria-live="polite" data-testid="skills-selected-detail">
+              <p className="skills-caption__title" data-testid="skills-selected-title">{selected.title}</p>
+              <p className="skills-caption__text" data-testid="skills-selected-description">{selected.description}</p>
+            </div>
           </Reveal>
         </div>
 
-        <div className="skills-list mt-16" aria-label="All skills">
-          {skills.map((skill) => (
-            <button
-              type="button"
-              key={skill.name}
-              className={`skills-list__item ${selected.title === skill.name ? "is-selected" : ""}`}
-              onClick={() => {
-                const icon = SKILL_ICONS.find((item) => item.title === skill.name);
-                if (icon) setSelected(icon);
-              }}
-            >
-              {skill.name}
-            </button>
-          ))}
+        <div className="skills-blocks mt-16">
+          <div className="skills-block skills-block--can" data-testid="skills-can-do">
+            <p className="skills-block__kicker">Skills</p>
+            <h3 className="skills-block__title">What I can do</h3>
+            <ul className="capability-list">
+              {capabilities.map((name) => (
+                <li key={name} className="capability-list__item" data-testid={`capability-${slug(name)}`}>{name}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="skills-block skills-block--use" data-testid="skills-what-i-use">
+            <p className="skills-block__kicker">Tech Stack</p>
+            <h3 className="skills-block__title">What I use</h3>
+            <StackSummary selected={selected} onSelect={setSelected} />
+          </div>
         </div>
       </div>
     </section>

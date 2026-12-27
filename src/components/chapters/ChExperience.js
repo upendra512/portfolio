@@ -12,7 +12,7 @@ export default function ChExperience() {
         </Reveal>
         <Reveal delay={80}>
           <h2 className="chapter-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05] mt-6 max-w-3xl">
-            Research and product work, in three entries.
+            Research and product work.
           </h2>
         </Reveal>
         <Reveal delay={140}>

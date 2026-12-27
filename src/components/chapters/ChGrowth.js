@@ -20,6 +20,16 @@ export default function ChGrowth() {
         <Reveal delay={140}>
           <p className="font-mono text-[11px] tracking-[0.25em] uppercase text-fog mt-9">{gtm.role}</p>
           <p className="text-fog text-base sm:text-lg mt-4 max-w-2xl leading-relaxed">{gtm.intro}</p>
+          <div className="growth-visit" data-testid="growth-visit-links">
+            {[
+              { label: "Visit OpenFlow AI", href: "https://openflowai.io/", id: "openflow" },
+              { label: "Visit DVYB", href: "https://dvyb.ai/", id: "dvyb" },
+            ].map((l) => (
+              <a key={l.id} href={l.href} target="_blank" rel="noopener noreferrer" className="growth-visit__btn" data-testid={`visit-${l.id}-link`}>
+                {l.label} <span className="growth-visit__arrow" aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
         </Reveal>
 
         <div className="mt-10" data-testid="gtm-workflow">
@@ -70,9 +80,6 @@ export default function ChGrowth() {
         </div>
 
         <Reveal delay={150}>
-          <p className="font-mono text-[10px] tracking-[0.12em] text-fog/80 mt-6 leading-relaxed max-w-3xl">
-            {productContext.attribution}
-          </p>
           <p className="text-fog text-base sm:text-lg mt-10 max-w-2xl leading-relaxed border-l-2 border-paper/25 pl-6">
             {gtm.learned}
           </p>

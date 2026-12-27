@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Oxanium:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Oxanium:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -87,8 +87,37 @@ body {
 }
 
 .opening-screen--exiting {
-    animation: opening-screen-exit 850ms cubic-bezier(0.7, 0, 0.3, 1) forwards;
+    animation: opening-screen-exit 500ms cubic-bezier(0.7, 0, 0.3, 1) forwards;
     pointer-events: none;
+}
+
+.intro-videos {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    width: 100vw;
+    height: 100svh;
+    min-height: 100vh;
+    overflow: hidden;
+    background: #000;
+    transition: opacity 850ms ease;
+}
+
+.intro-videos--leaving {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.intro-videos__clip {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.intro-videos__clip--hidden {
+    visibility: hidden;
 }
 
 .portfolio-content {
@@ -1128,6 +1157,169 @@ h6 {
     transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
+.skills-keyboard-wrap--3d {
+    position: relative;
+}
+
+.stack-groups {
+    position: absolute;
+    inset: 0 0 6rem;
+    pointer-events: none;
+}
+
+.stack-group {
+    position: absolute;
+    max-width: 15rem;
+    padding-left: 0.9rem;
+    border-left: 1px solid rgba(255, 59, 66, 0.7);
+}
+
+.stack-group--build { top: 8%; left: 0; }
+.stack-group--intelligence { top: 8%; right: 0; text-align: right; border-left: 0; border-right: 1px solid rgba(255, 59, 66, 0.7); padding: 0 0.9rem 0 0; }
+.stack-group--growth { bottom: 12%; left: 0; }
+.stack-group--ecosystems { bottom: 12%; right: 0; text-align: right; border-left: 0; border-right: 1px solid rgba(255, 59, 66, 0.7); padding: 0 0.9rem 0 0; }
+
+.stack-group__label {
+    color: #fff;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+.stack-group__items {
+    margin-top: 0.45rem;
+    color: rgba(217, 217, 213, 0.62);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.skills-caption {
+    max-width: 36rem;
+    margin: 1rem auto 0;
+    text-align: center;
+}
+
+.skills-caption__title {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.skills-caption__text {
+    margin-top: 0.4rem;
+    color: #a6c5e4;
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+.skills-blocks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.skills-block {
+    padding: 2rem;
+    border: 1px solid rgba(245, 244, 240, 0.14);
+}
+
+.skills-block--can {
+    border-left: 2px solid #ff3b42;
+    background: linear-gradient(90deg, rgba(255, 59, 66, 0.07), transparent);
+}
+
+.skills-block--use {
+    border-left: 2px solid #6cadef;
+    background: linear-gradient(90deg, rgba(108, 173, 239, 0.07), transparent);
+}
+
+.skills-block__kicker {
+    color: rgba(217, 217, 213, 0.55);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+.skills-block__title {
+    margin: 0.5rem 0 1.5rem;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+.capability-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem 1.5rem;
+}
+
+.capability-list__item {
+    position: relative;
+    padding-left: 1rem;
+    color: rgba(245, 244, 240, 0.82);
+    font-size: 0.95rem;
+}
+
+.capability-list__item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.4rem;
+    height: 1px;
+    background: #ff3b42;
+}
+
+.stack-summary {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.stack-summary__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+@media (max-width: 1024px) {
+    .stack-groups {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem;
+        margin-top: 1rem;
+    }
+
+    .stack-group,
+    .stack-group--intelligence,
+    .stack-group--ecosystems {
+        position: static;
+        max-width: none;
+        text-align: left;
+        border-left: 1px solid rgba(255, 59, 66, 0.7);
+        border-right: 0;
+        padding: 0 0 0 0.9rem;
+    }
+
+    .skills-blocks {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .skills-block {
+        padding: 1.5rem;
+    }
+
+    .capability-list {
+        grid-template-columns: 1fr;
+    }
+}
+
 .skills-list__item:hover,
 .skills-list__item.is-selected {
     border-color: rgba(255, 59, 66, 0.7);
@@ -1416,5 +1608,208 @@ h6 {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+.community-v2 .chapter-signal {
+    top: 3rem;
+    right: clamp(1.5rem, 5vw, 7rem);
+    width: 8rem;
+    height: 8rem;
+    opacity: 0.6;
+}
+
+.community-v2 .chapter-signal span {
+    font-size: 3.5rem;
+}
+
+.community-v2 .chapter-shell::after {
+    display: none;
+}
+
+.community-head {
+    position: relative;
+    z-index: 1;
+    max-width: calc(100% - 10rem);
+}
+
+.community-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    gap: clamp(2rem, 4vw, 5rem);
+    align-items: stretch;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.community-title {
+    margin-top: 1.5rem;
+    color: #f5f4f0;
+    font-family: "Syne", sans-serif;
+    font-size: clamp(2.8rem, 6.4vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+
+.community-lead {
+    margin-top: 1.5rem;
+    color: rgba(245, 244, 240, 0.8);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+    font-weight: 500;
+}
+
+.community-side {
+    min-width: 0;
+}
+
+.community-sticky {
+    position: sticky;
+    top: 11vh;
+}
+
+.community-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 0.5rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid rgba(245, 244, 240, 0.14);
+    border-bottom: 1px solid rgba(245, 244, 240, 0.14);
+}
+
+.community-stat {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.community-stat__value {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(1.9rem, 3vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: #f5f4f0;
+    font-variant-numeric: tabular-nums;
+}
+
+.community-stat__label {
+    color: #ff3b42;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+.community-copy {
+    max-width: 38rem;
+    margin-top: 2.25rem;
+    color: rgba(245, 244, 240, 0.84);
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(1rem, 1.2vw, 1.12rem);
+    line-height: 1.8;
+}
+
+.community-text > :first-child .community-copy {
+    margin-top: 0;
+}
+
+.community-copy--eibs {
+    padding-left: 1.4rem;
+    border-left: 2px solid #ff3b42;
+    color: rgba(217, 217, 213, 0.82);
+}
+
+.community-copy--after {
+    color: rgba(217, 217, 213, 0.68);
+}
+
+.community-partners {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.25rem;
+}
+
+.community-chip {
+    padding: 0.45rem 0.85rem;
+    border: 1px solid rgba(245, 244, 240, 0.22);
+    border-radius: 999px;
+    background: rgba(245, 244, 240, 0.04);
+    color: rgba(245, 244, 240, 0.85);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.community-chip:hover {
+    border-color: rgba(255, 59, 66, 0.7);
+    background: rgba(255, 59, 66, 0.1);
+}
+
+.community-partners__note {
+    color: rgba(217, 217, 213, 0.5);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.constellation {
+    width: 100%;
+    height: min(40vh, 24rem);
+    background: radial-gradient(circle at 50% 50%, rgba(255, 59, 66, 0.07), transparent 62%);
+}
+
+@media (max-width: 1024px) {
+    .community-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .community-head {
+        max-width: none;
+    }
+
+    .community-side {
+        order: -1;
+    }
+
+    .community-sticky {
+        position: static;
+    }
+
+    .community-text {
+        margin-top: 1rem;
+    }
+
+    .constellation {
+        height: 22rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .community-title {
+        font-size: clamp(2rem, 10.5vw, 2.8rem);
+    }
+
+    .community-stats {
+        gap: 0.5rem;
+    }
+
+    .community-stat__value {
+        font-size: 1.7rem;
+    }
+
+    .community-stat__label {
+        font-size: 0.58rem;
+        letter-spacing: 0.15em;
+    }
+
+    .constellation {
+        height: 18rem;
     }
 }

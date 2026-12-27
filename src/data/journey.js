@@ -5,7 +5,7 @@ export const chapters = [
   { id: "experience", num: "03", label: "Exploring New Frontiers" },
   { id: "community", num: "04", label: "Bringing People Together" },
   { id: "skills", num: "05", label: "Skills" },
-  { id: "next", num: "06", label: "What Comes Next" },
+  { id: "products", num: "06", label: "Products & Research" },
   { id: "contact", num: "07", label: "The Conversation" },
 ];
 
@@ -14,26 +14,49 @@ export const navLinks = [
   { label: "Experience", href: "#experience" },
   { label: "Community", href: "#community" },
   { label: "Skills", href: "#skills" },
-  { label: "Growth Idea", href: "#next" },
+  { label: "Products & Research", href: "#products" },
   { label: "Contact", href: "#contact" },
 ];
 
-export const skills = [
-  { name: "JavaScript", group: "Languages", tagline: "Interfaces that move with intent." },
-  { name: "TypeScript", group: "Languages", tagline: "Systems with clearer edges." },
-  { name: "HTML", group: "Web", tagline: "Structure before surface." },
-  { name: "CSS", group: "Web", tagline: "The visual system in code." },
-  { name: "Tailwind", group: "Web", tagline: "Fast, consistent interfaces." },
-  { name: "Python", group: "AI & Data", tagline: "From experiment to automation." },
-  { name: "React", group: "Web", tagline: "Composable product surfaces." },
-  { name: "Next.js", group: "Web", tagline: "Products ready to ship." },
-  { name: "Vue", group: "Web", tagline: "Simple, expressive frontends." },
-  { name: "Node.js", group: "Backend", tagline: "The connective tissue." },
-  { name: "PHP", group: "Backend", tagline: "Reliable production foundations." },
-  { name: "Odoo", group: "Systems", tagline: "Business workflows made useful." },
-  { name: "PostgreSQL", group: "Data", tagline: "Decisions grounded in data." },
-  { name: "Docker", group: "Infrastructure", tagline: "Repeatable environments." },
-  { name: "Git", group: "Workflow", tagline: "Building in public, carefully." },
+export const techStack = [
+  { title: "Python", description: "Building AI agents, automating workflows and running machine-learning experiments." },
+  { title: "JavaScript", description: "Adding interactive functionality and building dynamic web experiences." },
+  { title: "TypeScript", description: "Writing structured, type-safe code for web applications and integrations." },
+  { title: "React", description: "Building interactive user interfaces and product experiences." },
+  { title: "Tailwind CSS", description: "Creating responsive interfaces and refining visual product experiences." },
+  { title: "Node.js", description: "Building backend services and connecting APIs for application workflows." },
+  { title: "GitHub", description: "Managing code repositories, tracking changes and collaborating on development." },
+  { title: "Docker", description: "Packaging applications and managing consistent development environments." },
+  { title: "AWS Bedrock", description: "Integrating foundation models into AI-powered applications and agent workflows." },
+  { title: "PyTorch", description: "Developing and experimenting with machine-learning models." },
+  { title: "Scikit-learn", description: "Building classification models, selecting features and evaluating ML performance." },
+  { title: "Qiskit", description: "Designing quantum circuits and experimenting with quantum machine-learning workflows." },
+  { title: "Solidity", description: "Work with Ethereum smart-contract code and understand how on-chain logic is implemented." },
+  { title: "Ethereum / EVM", description: "Explore EVM-compatible networks, smart-contract interactions and blockchain applications." },
+  { title: "MetaMask", description: "Connect Web3 applications to wallets and interact with Ethereum-compatible networks." },
+];
+
+export const stackGroups = [
+  { label: "Build", items: ["Python", "React", "Node.js", "GitHub"] },
+  { label: "Intelligence", items: ["LLMs", "AWS Bedrock", "PyTorch", "Qiskit"] },
+  { label: "Growth", items: ["LinkedIn", "WhatsApp", "Email Automation"] },
+  { label: "Ecosystems", items: ["Blockchain", "Web3", "DeFi"] },
+];
+
+export const stackSummary = [
+  ["Python", "JavaScript", "TypeScript"],
+  ["React", "Tailwind CSS", "Node.js"],
+  ["AWS Bedrock"],
+  ["PyTorch", "Scikit-learn"],
+  ["Qiskit"],
+  ["GitHub", "Docker"],
+  ["Solidity", "Ethereum / EVM", "MetaMask"],
+];
+
+export const capabilities = [
+  "Product Management", "Product Research", "GTM Engineering", "Growth Strategy",
+  "AI Agent Development", "Workflow Automation", "Market Research", "Lead Generation",
+  "Community Building", "Competitive Analysis", "Product Prototyping", "Cross-functional Leadership",
 ];
 
 export const intro = {
@@ -164,14 +187,6 @@ export const community = {
   eibs: "The largest of these was the East India Blockchain Summit — East India's largest student-run blockchain hackathon. A 50+ member organising team brought together 1,000+ attendees and 500+ project submissions, on a ₹5L+ budget carried through sponsorship conversations, logistics, event tracks and stakeholder coordination. Ecosystem partners included Bybit, Avalanche, Arbitrum, ICP and the IEEE Blockchain Community, among others.",
   after:
     "What I take from it: adoption is built through people as much as through technology. Giving students spaces to learn, experiment and collaborate — and doing the unglamorous coordination that makes events actually happen — is its own kind of engineering.",
-};
-
-export const growthIdea = {
-  label: "Proposed concept — not an executed campaign",
-  name: "Speak to Ship",
-  thesis: "Your next useful idea doesn't need to start with a blank document. It can start with your voice.",
-  desc: "A proposed voice-first creation challenge for students, founders, developers and startup builders in India — using voice to move from first thought to useful output: a product concept, a PRD, a campaign, an outreach draft, a prototype, a launch story.",
-  loop: "Activation → habit → sharing → referral, distributed through creator and campus communities.",
 };
 
 export const contact = {

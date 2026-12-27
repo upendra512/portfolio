@@ -1,32 +1,56 @@
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Lightformer, Text } from "@react-three/drei";
 import {
-  siCss,
   siDocker,
-  siGit,
-  siHtml5,
+  siEthereum,
+  siGithub,
   siJavascript,
-  siNextdotjs,
   siNodedotjs,
-  siOdoo,
-  siPhp,
-  siPostgresql,
   siPython,
+  siPytorch,
+  siQiskit,
   siReact,
+  siScikitlearn,
+  siSolidity,
   siTailwindcss,
   siTypescript,
-  siVuedotjs,
 } from "simple-icons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+import { techStack } from "@/data/journey";
 
-const SKILLS = [
-  [siJavascript, siTypescript, siHtml5, siCss, siTailwindcss],
-  [siPython, siReact, siNextdotjs, siVuedotjs, siNodedotjs],
-  [siPhp, siOdoo, siPostgresql, siDocker, siGit],
-];
+const LOGOS = {
+  Python: siPython,
+  JavaScript: siJavascript,
+  TypeScript: siTypescript,
+  React: siReact,
+  "Tailwind CSS": siTailwindcss,
+  "Node.js": siNodedotjs,
+  GitHub: siGithub,
+  Docker: siDocker,
+  PyTorch: siPytorch,
+  "Scikit-learn": siScikitlearn,
+  Qiskit: siQiskit,
+  Solidity: siSolidity,
+  "Ethereum / EVM": siEthereum,
+};
 
-export const SKILL_ICONS = SKILLS.flat();
+const TEXT_MARKS = {
+  "AWS Bedrock": { label: "AWS", sub: "BEDROCK", hex: "FF9900" },
+};
+
+const IMAGES = { MetaMask: `${process.env.PUBLIC_URL || ""}/media/metamask-fox.svg` };
+
+export const SKILL_ICONS = techStack.map((item) => ({
+  ...item,
+  slug: item.title,
+  hex: (LOGOS[item.title] || TEXT_MARKS[item.title])?.hex,
+  image: IMAGES[item.title],
+  path: LOGOS[item.title]?.path,
+  mark: TEXT_MARKS[item.title],
+}));
+
+const SKILLS = [SKILL_ICONS.slice(0, 5), SKILL_ICONS.slice(5, 10), SKILL_ICONS.slice(10, 15)];
 
 const COLS = 5;
 const ROWS = 3;
@@ -95,6 +119,23 @@ function iconTexture(icon) {
   const scale = (size * 0.62) / 24;
 
   context.clearRect(0, 0, size, size);
+  if (icon.image) {
+    const img = new Image();
+    img.onload = () => {
+      const s = size * 0.66;
+      context.drawImage(img, (size - s) / 2, (size - s) / 2, s, s);
+      texture.needsUpdate = true;
+    };
+    img.src = icon.image;
+  } else if (icon.mark) {
+    context.fillStyle = `#${icon.hex}`;
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.font = "800 92px 'Space Grotesk', sans-serif";
+    context.fillText(icon.mark.label, size / 2, size * 0.44);
+    context.font = "700 34px 'Space Grotesk', sans-serif";
+    context.fillText(icon.mark.sub, size / 2, size * 0.74);
+  } else {
   context.save();
   context.translate(size / 2, size / 2);
   context.scale(scale, scale);
@@ -102,6 +143,7 @@ function iconTexture(icon) {
   context.fillStyle = `#${icon.hex}`;
   context.fill(new Path2D(icon.path));
   context.restore();
+  }
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -259,7 +301,7 @@ function Keyboard({ selected, onSelect }) {
           maxWidth={1.8}
           lineHeight={1.2}
         >
-          {selected.title} in the system I use to build.
+          {selected.description}
         </Text>
         </group>
       )}
